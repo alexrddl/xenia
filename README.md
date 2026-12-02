@@ -48,53 +48,45 @@ npx serve .
 
 ## Публикация на GitHub Pages
 
-### Вариант 1 — сайт на отдельном адресе `username.github.io`
+Репозиторий уже создан: [alexrddl/xenia](https://github.com/alexrddl/xenia).
+После включения Pages сайт будет доступен по адресу **https://alexrddl.github.io/xenia/**.
 
-1. Зарегистрируйтесь на GitHub (если ещё нет аккаунта).
-2. Создайте **публичный** репозиторий с именем `ВАШ_НИК.github.io`
-   (например, `ksenia.github.io`).
-3. Загрузите в него **содержимое этой папки**, а не саму папку:
-   `index.html`, `assets/`, `README.md`, `.gitignore`, `robots.txt`.
-4. Откройте **Settings → Pages**.
-5. В разделе **Build and deployment** выберите:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main` / `root`
-6. Нажмите **Save** и подождите 1–3 минуты.
-7. Сайт откроется по адресу `https://ВАШ_НИК.github.io`.
+### 1. Загрузить файлы
 
-### Вариант 2 — сайт в подпапке `username.github.io/portfolio`
-
-1. Создайте публичный репозиторий `portfolio`.
-2. Загрузите файлы так же.
-3. Включите Pages: **Settings → Pages → Deploy from a branch → main / root**.
-4. Сайт откроется по адресу `https://ВАШ_НИК.github.io/portfolio/`.
-
-Все пути в проекте относительные, поэтому работают в обоих вариантах.
-
-### Через Git в терминале
+Локальный git-репозиторий уже готов (ветка `main`). В папке проекта выполните:
 
 ```bash
-cd путь/к/portfolio
-git init
-git add .
-git commit -m "Портфолио Ксении Шлепотиной"
-git branch -M main
-git remote add origin https://github.com/ВАШ_НИК/portfolio.git
+cd C:\Users\ASUS\portfolio
+git remote add origin https://github.com/alexrddl/xenia.git
 git push -u origin main
 ```
 
-Замените `ВАШ_НИК` и имя репозитория на свои. При первом push GitHub попросит авторизацию.
+Если remote уже добавлен, вместо `git remote add` выполните:
 
-### После публикации
+```bash
+git remote set-url origin https://github.com/alexrddl/xenia.git
+git push -u origin main
+```
 
-- Замените относительный путь к OG-картинке на полный, чтобы превью красиво выглядело в соцсетях и мессенджерах:
+При первом push GitHub попросит авторизацию.
 
-  ```html
-  <meta property="og:image" content="https://ВАШ_НИК.github.io/assets/img/og.jpg">
-  ```
+Можно и без терминала: в пустом репозитории на GitHub нажмите **Add file → Upload files** и загрузите **содержимое** папки (`index.html`, `assets/`, `README.md`, `.gitignore`, `robots.txt`, `.nojekyll`), а не саму папку.
 
-- Проверьте сайт на телефоне.
+### 2. Включить Pages
+
+1. Откройте репозиторий → **Settings** → **Pages**.
+2. **Source:** Deploy from a branch.
+3. **Branch:** `main`, папка `/ (root)`.
+4. Нажмите **Save**.
+5. Подождите 1–3 минуты и обновите страницу — появится ссылка на сайт.
+
+### 3. Проверить
+
+- Сайт: https://alexrddl.github.io/xenia/
+- OG-картинка для соцсетей уже прописана абсолютной ссылкой.
 - При желании подключите свой домен: **Settings → Pages → Custom domain**.
+
+Все пути в проекте относительные, поэтому сайт корректно работает и в подпапке `/xenia/`.
 
 ---
 
@@ -129,14 +121,8 @@ git push -u origin main
 
 ### Telegram
 
-В резюме не было ссылки на Telegram, поэтому в контактах её нет.
-Чтобы добавить — в `index.html` найдите `<!-- CONTACT -->` и добавьте строку в список:
-
-```html
-<li><span>Telegram</span><a href="https://t.me/ВАШ_НИК" target="_blank" rel="noopener">@ВАШ_НИК ↗</a></li>
-```
-
-Также можно добавить ссылку в мобильное меню (`.mobile-menu__foot`).
+Ссылка уже добавлена: [@ksushkahelp](https://t.me/ksushkahelp).
+Она есть в контактах и в мобильном меню. Чтобы изменить — найдите `t.me/ksushkahelp` в `index.html` (два места) и замените на новую ссылку.
 
 ---
 
@@ -153,7 +139,9 @@ git push -u origin main
 ## Контакты
 
 - **Email:** shlepotina05@mail.ru
-- **Телефон:** +7 985 237-36-36
+- **Telegram:** [@ksushkahelp](https://t.me/ksushkahelp)
 - **Instagram:** [@stylebyxenia](https://www.instagram.com/stylebyxenia/)
+
+Телефон на сайте не публикуется — связь через Telegram, email или Instagram.
 
 © 2026 Ксения Шлепотина. Все работы и изображения принадлежат автору.
