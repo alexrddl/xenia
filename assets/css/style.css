@@ -854,25 +854,24 @@ ol {
 
 .stats {
   --stat-gap: clamp(24px, 4vw, 56px);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0 var(--stat-gap);
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
   margin-top: clamp(56px, 8vw, 104px);
   border-top: 1px solid var(--ink);
 }
 
 .stat {
   position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
   padding: clamp(24px, 3vw, 36px) 0 clamp(30px, 4vw, 46px);
 }
 
-.stat + .stat::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--stat-gap) / -2);
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
+.stat-divider {
+  flex: 0 0 1px;
+  align-self: stretch;
+  margin-block: 8px;
   background: var(--line);
 }
 
@@ -2091,6 +2090,7 @@ ol {
   }
 
   .stats {
+    display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(18px, 3vw, 28px) var(--stat-gap);
   }
@@ -2099,15 +2099,19 @@ ol {
     padding: 22px 0 28px;
   }
 
-  .stat + .stat::before {
+  .stat-divider {
     display: none;
   }
 
-  .stat:nth-child(even)::before {
+  .stat:nth-of-type(even)::before {
+    content: "";
+    position: absolute;
     display: block;
     left: calc(var(--stat-gap) / -2);
     top: 6px;
     bottom: 6px;
+    width: 1px;
+    background: var(--line);
   }
 
   .stat strong {
