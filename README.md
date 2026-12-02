@@ -2,6 +2,9 @@
 
 Одностраничный сайт-портфолио в fashion-editorial стилистике: AI-кампании, съёмки, рилсы и визуалы для брендов.
 
+**Сайт:** [alexrddl.github.io/xenia](https://alexrddl.github.io/xenia/)
+**Репозиторий:** [github.com/alexrddl/xenia](https://github.com/alexrddl/xenia)
+
 **Стек:** чистый HTML, CSS и JavaScript. Без сборки, фреймворков и зависимостей — сайт готов к GitHub Pages как есть.
 
 ---
@@ -49,7 +52,7 @@ npx serve .
 ## Публикация на GitHub Pages
 
 Репозиторий уже создан: [alexrddl/xenia](https://github.com/alexrddl/xenia).
-После включения Pages сайт будет доступен по адресу **https://alexrddl.github.io/xenia/**.
+Сайт опубликован: **https://alexrddl.github.io/xenia/** (Pages → ветка `main`, папка `/ (root)`).
 
 ### 1. Загрузить файлы
 
