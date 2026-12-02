@@ -853,39 +853,51 @@ ol {
 }
 
 .stats {
+  --stat-gap: clamp(24px, 4vw, 56px);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0 clamp(20px, 4vw, 64px);
+  gap: 0 var(--stat-gap);
   margin-top: clamp(56px, 8vw, 104px);
   border-top: 1px solid var(--ink);
 }
 
 .stat {
+  position: relative;
   padding: clamp(24px, 3vw, 36px) 0 clamp(30px, 4vw, 46px);
+}
+
+.stat + .stat::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--stat-gap) / -2);
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
 }
 
 .stat strong {
   display: block;
-  font-family: var(--sans);
-  font-size: clamp(48px, 5.6vw, 80px);
-  font-weight: 300;
-  font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: "lnum" 1, "tnum" 1;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: clamp(58px, 7vw, 104px);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
 }
 
 .stat strong span {
-  font-size: 0.55em;
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 0.4em;
   font-weight: 400;
-  vertical-align: 0.22em;
+  vertical-align: 0.55em;
   letter-spacing: 0;
   color: var(--accent);
 }
 
 .stat p {
   max-width: 220px;
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 11px;
   line-height: 1.4;
   letter-spacing: 0.13em;
@@ -2077,6 +2089,34 @@ ol {
   .reel {
     flex-basis: clamp(190px, 30vw, 260px);
   }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(18px, 3vw, 28px) var(--stat-gap);
+  }
+
+  .stat {
+    padding: 22px 0 28px;
+  }
+
+  .stat + .stat::before {
+    display: none;
+  }
+
+  .stat:nth-child(even)::before {
+    display: block;
+    left: calc(var(--stat-gap) / -2);
+    top: 6px;
+    bottom: 6px;
+  }
+
+  .stat strong {
+    font-size: clamp(54px, 8vw, 72px);
+  }
+
+  .stat p {
+    max-width: 180px;
+  }
 }
 
 @media (max-width: 680px) {
@@ -2150,24 +2190,6 @@ ol {
 
   .facts {
     grid-template-columns: 1fr;
-  }
-
-  .stats {
-    grid-template-columns: 1fr 1fr;
-    gap: 0 24px;
-  }
-
-  .stat {
-    padding: 22px 0 28px;
-    border: 0;
-  }
-
-  .stat strong {
-    font-size: 54px;
-  }
-
-  .stat p {
-    max-width: 160px;
   }
 
   .case {
